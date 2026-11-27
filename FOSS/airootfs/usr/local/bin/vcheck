@@ -21,7 +21,7 @@ echo "You are working on $result"
 
 if [ "$result" = "oracle" ]; then
     if pacman -Qi qemu-guest-agent &> /dev/null; then
-        pacman -Rns qemu-guest-agent qemu-common qemu-hw-display-qxl qemu-ui-opengl qemu-ui-spice-core --noconfirm
+        pacman -Rns qemu-guest-agent --noconfirm
         echo "Removed qemu-guest-agent"
     fi
 fi

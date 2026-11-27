@@ -19,6 +19,12 @@ echo "Cleanup autologin root"
 echo "#################################"
 rm -rf /etc/systemd/system/getty@tty1.service.d
 
+echo "Cleanup autologin liveuser"
+echo "#################################"
+sed -i '/^\[Autologin\]/,/^$/d' /etc/plasmalogin.conf
+rm -f /etc/plasmalogin.conf.d/autologin.conf
+rmdir --ignore-fail-on-non-empty /etc/plasmalogin.conf.d
+
 #Original cleanup
 echo "Cleanup original files"
 echo "#################################"
@@ -45,7 +51,6 @@ echo "#################################"
 echo "End xerolinux-final"
 echo "#################################"
 rm -f /usr/local/bin/vcheck
-rm -f /usr/local/bin/xinstall
 rm -f /usr/local/bin/all-cores
 rm /usr/local/bin/xerolinux-final
 rm -f /usr/local/bin/choose-mirror

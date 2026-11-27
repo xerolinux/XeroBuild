@@ -29,6 +29,7 @@ usbutils
 testdisk
 ddrescue
 clonezilla
+memtest86+
 memtest86+-efi
 usb_modeswitch
 
@@ -73,7 +74,6 @@ wireguard-tools
 ### Kernel/Firmware
 
 linux
-linux-atm
 linux-headers
 
 ### Grub Stuff

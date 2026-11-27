@@ -1,5 +1,6 @@
 push.sh
 build.sh
 buildStuffed.sh
+check.sh
 XeroISO/
 build/

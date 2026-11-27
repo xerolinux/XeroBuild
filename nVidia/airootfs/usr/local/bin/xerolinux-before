@@ -19,6 +19,10 @@ echo "Changing into our own linux.preset"
 echo "#################################"
 mv /etc/mkinitcpio.d/xero.preset /etc/mkinitcpio.d/linux.preset
 
+echo "Adding autodetect and keymap hooks"
+echo "#################################"
+sed -i -E '/^HOOKS=/{/autodetect/!s/ udev / udev autodetect /;/keymap/!{s/ keyboard\)/)/;s/ block / keyboard keymap consolefont block /}}' /etc/mkinitcpio.conf
+
 echo "#################################"
 echo "End xerolinux-before"
 echo "#################################"
